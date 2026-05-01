@@ -310,12 +310,13 @@
   }
   .chat-messages::-webkit-scrollbar { width: 4px; }
   .chat-messages::-webkit-scrollbar-thumb { background: rgba(100,181,232,0.2); border-radius: 4px; }
-  .msg-group { display: flex; flex-direction: column; padding: 10px 0; border-bottom: 1px solid rgba(100,181,232,0.06); gap: 3px; }
+  .msg-group { display: flex; flex-direction: column; padding: 10px 0; border-bottom: 1px solid rgba(100,181,232,0.06); gap: 8px; }
   .msg-group:last-child { border-bottom: none; }
-  .msg-meta { display: flex; align-items: baseline; gap: 8px; }
-  .msg-sender { font-size: 12px; font-weight: 500; color: var(--ocean-foam); }
+  .msg-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .msg-sender { font-size: 12px; font-weight: 500; color: var(--ocean-foam); display: block; }
   .msg-ts { font-size: 10px; color: rgba(200,230,247,0.35); }
   .bubble {
+    display: block;
     background: none; border: none; padding: 0;
     font-size: 13px; color: rgba(200,230,247,0.85); line-height: 1.55; word-break: break-word;
   }
