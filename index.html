@@ -324,14 +324,10 @@
   .msg-sender { font-size: 11px; font-weight: 500; color: rgba(200,230,247,0.7); }
   .msg-ts { font-size: 10px; color: rgba(200,230,247,0.35); }
   .bubble {
-    background: rgba(255,255,255,0.07); border: 1px solid rgba(100,181,232,0.12);
-    border-radius: 14px 14px 14px 3px; padding: 9px 13px;
-    font-size: 13px; color: rgba(200,230,247,0.9); line-height: 1.55; word-break: break-word;
+    background: none; border: none; padding: 0;
+    font-size: 13px; color: rgba(200,230,247,0.85); line-height: 1.55; word-break: break-word;
   }
-  .msg-group.own .bubble {
-    background: rgba(26,110,168,0.4); border-color: rgba(100,181,232,0.3);
-    border-radius: 14px 14px 3px 14px;
-  }
+  .msg-group.own .bubble { color: #c8e6f7; }
   .reaction-row { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
   .reaction {
     background: rgba(255,255,255,0.06); border: 1px solid rgba(100,181,232,0.12);
@@ -823,13 +819,11 @@
     if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendChatMsg(); }
   });
 
-  let onlineBase = 847;
-  setInterval(() => {
-    onlineBase += Math.floor(Math.random()*7)-3;
-    if (onlineBase < 800) onlineBase = 800;
-    if (onlineBase > 900) onlineBase = 900;
-    document.getElementById('online-count').textContent = onlineBase+' online';
-  }, 5000);
+  let onlineBase = 0;
+  function updateOnline() {
+    document.getElementById('online-count').textContent = onlineBase + ' online';
+  }
+  updateOnline();
 
 
 
