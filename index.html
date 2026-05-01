@@ -740,30 +740,7 @@
     meeresschutz:['Timmys Geschichte muss etwas verändern 🌊','Ich habe heute gespendet! Macht mit 💙','Meere schützen bedeutet auch Strandmüll sammeln 🙏']
   };
   const seedMessages = {
-    allgemein:[
-      {name:'Marie K.',text:'Ich verfolge Timmys Reise seit dem ersten Tag 🐋 So aufregend!',time:'10:12',reactions:{'💙':23,'🙏':11}},
-      {name:'Lars',text:'Hat jemand gestern das Video gesehen wo er singt? Hab Gänsehaut bekommen 😭',time:'10:15',reactions:{'❤️':47,'😭':18}},
-      {name:'Sabine',text:'@Lars Ja!! Er klingt so viel kräftiger als noch vor einer Woche 🎉',time:'10:17',reactions:{'🎉':31}},
-      {name:'Thomas B.',text:'Er ist gerade auf Höhe Anholt in Dänemark. Noch ca. 2 Tage bis zur Nordsee!',time:'10:31',reactions:{'🌊':52,'🐋':38}},
-      {name:'Anni',text:'Meine Kinder kleben jeden Morgen vor dem Laptop und wollen seinen Standort checken 😄💙',time:'10:44',reactions:{'💙':29}},
-    ],
-    news:[
-      {name:'NachrichtenBot',text:'NEU: Timmy hat laut Retterin Karin Walter-Mommert heute Nacht kraftvoll gesungen! ✨',time:'08:00',reactions:{'🎉':88,'💙':64}},
-      {name:'Kai',text:'Salzgehalt schon bei 2% – ideal sind 3,5%. Noch ein kleines Stück! 🌊',time:'09:22',reactions:{'🌊':41}},
-      {name:'Petra',text:'Die Nordsee ist in ~2 Tagen in Sicht. Drückt alle die Daumen 🙏',time:'09:55',reactions:{'🙏':73}},
-    ],
-    fotos:[
-      {name:'OstseeFan_Klaus',text:'Ich war auf Poel dabei und habe ihn live gesehen als er in die Barge schwamm 😭🐋 Unvergesslich.',time:'09:00',reactions:{'😭':55,'🐋':42}},
-      {name:'DrawingForTimmy',text:'Habe die ganze Nacht eine Illustration von Hope gemalt!',time:'09:30',reactions:{'❤️':38,'✨':29}},
-    ],
-    songs:[
-      {name:'MelodyOfTheOcean',text:'Habt ihr den Song "Er hat sich das nicht ausgesucht" gehört? Ich weine jedes Mal 😭🎵',time:'08:45',reactions:{'😭':67,'❤️':54}},
-      {name:'Gitarrist_Hamburg',text:'Ich habe spontan ein kleines Stück komponiert und auf YouTube hochgeladen 🎵✨',time:'09:10',reactions:{'✨':45,'🎉':38}},
-    ],
-    meeresschutz:[
-      {name:'WWF_Melli',text:'Durch Timmys Geschichte haben wir 3x mehr Spenden als sonst bekommen. Danke euch allen! 💙🌊',time:'10:00',reactions:{'💙':102,'🌊':78}},
-      {name:'OzeanSchützer',text:'Denkt auch an die Stellnetze! Timmy hat sich darin verfangen. Mehr Infos auf whales.org',time:'10:20',reactions:{'🙏':55}},
-    ]
+    allgemein:[], news:[], fotos:[], songs:[], meeresschutz:[]
   };
 
   const rooms = {};
@@ -840,23 +817,7 @@
     scheduleBotReply();
   }
 
-  function scheduleBotReply() {
-    const typing = document.getElementById('typing');
-    setTimeout(() => {
-      const pool = botMessages[currentRoom]||botMessages.allgemein;
-      const text = pool[Math.floor(Math.random()*pool.length)];
-      const name = botNames[Math.floor(Math.random()*botNames.length)];
-      typing.textContent = name+' schreibt...';
-      setTimeout(() => {
-        typing.textContent = '';
-        const msg = {name, text, time:timeNow(), reactions:{}};
-        rooms[currentRoom].push(msg);
-        const box = document.getElementById('chat-messages');
-        box.appendChild(buildMsgEl(msg, false));
-        box.scrollTop = box.scrollHeight;
-      }, 1200 + Math.random()*800);
-    }, 1800 + Math.random()*2200);
-  }
+  function scheduleBotReply() {}
 
   document.getElementById('chat-input').addEventListener('keydown', e => {
     if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendChatMsg(); }
@@ -870,18 +831,7 @@
     document.getElementById('online-count').textContent = onlineBase+' online';
   }, 5000);
 
-  setInterval(() => {
-    if (Math.random() < 0.3) {
-      const pool = botMessages[currentRoom]||botMessages.allgemein;
-      const text = pool[Math.floor(Math.random()*pool.length)];
-      const name = botNames[Math.floor(Math.random()*botNames.length)];
-      const msg = {name, text, time:timeNow(), reactions:{}};
-      rooms[currentRoom].push(msg);
-      const box = document.getElementById('chat-messages');
-      box.appendChild(buildMsgEl(msg, false));
-      box.scrollTop = box.scrollHeight;
-    }
-  }, 18000);
+
 
   renderRoom();
 
