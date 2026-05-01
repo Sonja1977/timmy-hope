@@ -746,15 +746,16 @@
 
   function buildMsgEl(msg, own=false) {
     const div = document.createElement('div');
-    div.className = 'msg-group new-msg';
+    div.style.cssText = 'display:block; padding:10px 0; border-bottom:1px solid rgba(100,181,232,0.06);';
+    div.className = 'new-msg';
     const rKeys = Object.keys(msg.reactions||{});
-    const rHTML = rKeys.length ? `<div class="reaction-row">${rKeys.map(k=>`<span class="reaction" onclick="toggleReact(this,'${k}')">${k} ${msg.reactions[k]}</span>`).join('')}</div>` : '';
+    const rHTML = rKeys.length ? `<div style="display:flex;gap:4px;margin-top:6px;">${rKeys.map(k=>`<span class="reaction" onclick="toggleReact(this,'${k}')">${k} ${msg.reactions[k]}</span>`).join('')}</div>` : '';
     div.innerHTML = `
-      <div class="msg-meta">
-        <span class="msg-sender" style="color:${getAvatarColor(msg.name)}">${msg.name}</span>
-        <span class="msg-ts">${msg.time}</span>
+      <div style="display:block; margin-bottom:6px;">
+        <span style="font-size:12px; font-weight:500; color:${getAvatarColor(msg.name)};">${msg.name}</span>
+        <span style="font-size:10px; color:rgba(200,230,247,0.35); margin-left:8px;">${msg.time}</span>
       </div>
-      <div class="bubble">${msg.text.replace(/</g,'&lt;')}</div>
+      <div style="display:block; font-size:13px; color:rgba(200,230,247,0.85); line-height:1.6; word-break:break-word;">${msg.text.replace(/</g,'&lt;')}</div>
       ${rHTML}`;
     return div;
   }
